@@ -1,10 +1,10 @@
 # Market Mechanics Lab
 
-A mobile-friendly, browser-based training and research workspace for understanding volume, order flow, the 2009 Khalil VZO, price percentiles and market-specific microstructure in Gold, EUR/USD, ZN and ZB.
+A mobile-friendly, browser-based executive market-intelligence and research workspace. Its ten analyst dossiers train source validation, event reconstruction, execution-behaviour assessment, Khalil VZO, price percentiles, cross-horizon synthesis and market-specific intelligence for Gold, EUR/USD, ZN and ZB.
 
 ## What is included
 
-- Ten structured training modules, with detailed reading, mechanical explanations, exercises and knowledge checks.
+- Ten executive analyst dossiers: intelligence requirements, key judgments, collection tasking, required exhibits, red-team questions, decision standards and practical assignments.
 - VZO formula implementation based on Waleed A. Khalil's IFTA Journal 2009 article.
 - OHLCV CSV import processed locally in the browser.
 - Candlestick + volume chart and a multi-period VZO chart.
@@ -12,12 +12,16 @@ A mobile-friendly, browser-based training and research workspace for understandi
 - A separate volume-at-price P50 calculator for genuine price-level volume distributions.
 - Market profiles for GC, EUR/USD / CME 6E, ZN and ZB, including contract mechanics, macro relationships and historical context.
 - A TradingView external chart embed for visual market context.
-- Local learning progress and a research notebook with JSON export.
+- Analyst-product sign-off tracking, an executive assessment register and JSON export.
 - Offline caching after the first successful load.
+
+## Analyst operating standard
+
+Every module now requires a decision product, not a summary of reading. The expected output is a bottom-line judgment, timestamped evidence, mechanism assessment, competing explanations, confidence, action conditions, invalidation and next collection requirement. The red-team questions are designed to challenge unsupported conclusions.
 
 ## Important distinctions built into the curriculum
 
-- VZO is not bid/ask delta. It signs a whole bar's volume according to the close-to-close direction.
+- VZO is not bid/ask delta. The signed activity is calculated as Sign(Close − prior Close) × the declared activity input; an unchanged close contributes zero. Input provenance must be declared.
 - Rolling P50 of closes is not volume P50.
 - The volume-weighted median of bar closes is only a proxy; it is not true intrabar volume-at-price.
 - OHLCV bars do not disclose volume distribution inside the candle.
@@ -52,6 +56,6 @@ The URL is conditional on the repository Pages configuration and deployment. Do 
 - There is no backend, account system, cloud synchronization or automatic market-data API.
 - The external TradingView chart is for context and may be delayed or subscription-restricted.
 - The chart lab calculates indicators from the user's imported data; it does not directly connect to a broker.
-- The VZO EMA uses an SMA seed over the first N valid observations, then the recursive EMA update with α = 2/(N+1). The first bar has no close-to-close sign and is omitted from the signed-volume EMA. A three-period lookback warm-up label is a conservative display cue, not part of Khalil's original VZO definition. Different platforms may use different seeding or available history; verify a matched sample before treating values as identical.
+- The VZO implementation uses an SMA seed over the first N valid signed observations, then the recursive EMA update with α = 2/(N+1). The first bar has no prior close and is omitted from the signed-volume EMA. A three-period lookback warm-up label is a conservative display cue, not an original VZO zone. The analyst must choose and document the activity field used; the platform's published implementation may use a different intraday/daily activity input and EMA convention. Verify a matched sample before claiming platform parity.
 
 Read `SOURCES.md` for references and source interpretation notes.
