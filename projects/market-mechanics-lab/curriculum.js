@@ -70,7 +70,7 @@ window.COURSE_MODULES = [
    "The IFTA Journal article is a historical method, not empirical validation for every modern market. Reproduce it faithfully first; only then test modifications such as different periods, thresholds, multiple timeframes, alternative sign rules or normalization."
   ]}
  ],
- exercise:"Manually calculate an 8-bar example with N=6. Create the signed-volume column, EMA(R), EMA(V) and VZO. Then reproduce the same values in the chart lab. Explain any mismatch caused by EMA seeding or missing warm-up history.",
+ exercise:"Worked reproducibility example (N=6): closes = 20, 20.5, 20, 21, 22, 21.5, 22.5, 23; volumes = 800, 1000, 700, 900, 1100, 500, 1200, 800. The close-to-close signed volumes are unavailable on bar 1, then +1000, −700, +900, +1100, −500, +1200, +800. With SMA-seeded EMA, EMA(R) at the final bar = 585.7143; EMA(V) = 898.6395; VZO = +65.18. Reproduce these values by hand and in the lab. Then change one close direction and predict which term changes. Explain any mismatch caused by EMA seed, missing history or data ordering.",
  test:"Why can VZO be +55 while bid/ask delta is negative on the same bar? Describe the possible data and price path."
 },
 {
