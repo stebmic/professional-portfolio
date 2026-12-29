@@ -76,8 +76,8 @@
       <div class="two-col">
         <article class="panel">
           <div class="panel-top"><div><div class="eyebrow">EXECUTION ECONOMICS</div><h3>Measure urgency and liquidity provision</h3></div><span class="panel-symbol">01 / 02</span></div>
-          <div class="actor-row"><span class="actor-tag patient">PRICE-SENSITIVE</span><div><strong>Can wait for an acceptable price</strong><p>Often expresses interest through resting limit orders. Their liquidity may be displayed, hidden, modified or cancelled. A fill is not guaranteed.</p></div></div>
-          <div class="actor-row"><span class="actor-tag urgent">PRICE-INSENSITIVE</span><div><strong>Needs immediacy more than price improvement</strong><p>Often uses marketable orders to cross the spread and consume resting liquidity. The execution can reveal urgency, not the trader's full motive.</p></div></div>
+          <div class="actor-row"><span class="actor-tag patient">PRICE-SENSITIVE</span><div><strong>Execution signature to collect</strong><p>Resting bid/offer additions, queue persistence, price improvement, cancellations, executions at the posted level and fill probability. MBO is required for order-level queue reconstruction; MBP only shows aggregated depth.</p></div></div>
+          <div class="actor-row"><span class="actor-tag urgent">PRICE-INSENSITIVE</span><div><strong>Execution signature to collect</strong><p>Classified trades at bid/ask, spread crossing, consecutive depth consumption, sweep across levels, short-interval delta and price impact per contract. A hedge or forced rebalance can look urgent without being a directional bet.</p></div></div>
           <div class="callout">These are execution behaviours, not permanent types of people. The same participant can be patient in one situation and urgent in another.</div>
         </article>
         <article class="panel">
@@ -126,6 +126,7 @@
         <div class="setting"><label for="timeframeLabel">Data timeframe</label><input id="timeframeLabel" type="text" value="1H" maxlength="12"><small>Label only; read from your file</small></div>
         <div class="setting"><label for="barSelector">Selected bar</label><input id="barSelector" type="range" min="0" max="239" value="239"><small id="selectedBarText">Latest bar</small></div>
       </div>
+      <p class="micro-note">The Volume column is the activity input used by the VZO calculation. If your source provides both trade volume and ticks, export the chosen source series as the Volume column before import; the selector above documents the meaning but does not transform one into another.</p>
       <div class="chart-card panel">
         <div class="chart-card-head"><div><div class="eyebrow">PRICE, VOLUME & P50</div><h3 id="priceChartTitle">OHLC + rolling median overlays</h3></div><span class="tiny-label">Click a candle to select that bar</span></div>
         <canvas id="priceCanvas" class="chart-canvas" height="350" aria-label="Candlestick chart with volume and rolling price median overlays"></canvas>
