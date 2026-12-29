@@ -122,6 +122,7 @@
       <div class="chart-settings panel">
         <div class="setting"><label for="vzoPeriods">VZO periods</label><input id="vzoPeriods" type="text" value="14,36,72"><small>Comma-separated lookbacks</small></div>
         <div class="setting"><label for="p50Periods">Close P50 periods</label><input id="p50Periods" type="text" value="20,50,100"><small>Rolling median of closes</small></div>
+        <div class="setting"><label for="volumeDefinition">Volume field meaning</label><select id="volumeDefinition"><option>Exchange contract volume</option><option>Trade volume from selected venue</option><option>Tick count</option><option>Broker tick-volume proxy</option><option selected>Other / not yet verified</option></select><small>Declare the imported volume field</small></div>
         <div class="setting"><label for="timeframeLabel">Data timeframe</label><input id="timeframeLabel" type="text" value="1H" maxlength="12"><small>Label only; read from your file</small></div>
         <div class="setting"><label for="barSelector">Selected bar</label><input id="barSelector" type="range" min="0" max="239" value="239"><small id="selectedBarText">Latest bar</small></div>
       </div>
