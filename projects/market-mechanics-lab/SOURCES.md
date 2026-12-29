@@ -17,7 +17,7 @@ The lab reproduces the core close-to-close sign rule:
 R(t) = +V(t) if C(t) > C(t−1), otherwise −V(t)
 VZO(t) = 100 × EMA(R,N) / EMA(V,N)
 
-Default N=14; +40/−40 boundaries; +60/−60 extremes. The indicator assigns a sign to the whole bar's volume. It does not classify each trade by aggressor side, so it is not bid/ask delta. EMA seeding conventions and amount of warm-up history can cause small differences between implementations. This lab seeds each EMA with the first valid observation and marks readings as provisional before three lookback lengths of history.
+Default N=14; +40/−40 boundaries; +60/−60 extremes. The indicator assigns a sign to the whole bar's volume. It does not classify each trade by aggressor side, so it is not bid/ask delta.\n\n**Initialization used in this lab:** each EMA is seeded with the arithmetic mean of its first N valid inputs, then updated recursively with α = 2/(N+1). The first bar has no prior close, so it contributes no signed-volume observation to EMA(R), while its total volume is included in EMA(V). The lab flags a reading as provisional until at least 3×N bars are available; that is a conservative warm-up display rule, not an original Khalil zone or trading rule. Platforms may initialize EMA differently or have a different history window, so compare a matched sample before expecting exact parity.\n\n**Reproducibility check:** for the article's 8-bar illustration (closes 20, 20.5, 20, 21, 22, 21.5, 22.5, 23; volumes 800, 1000, 700, 900, 1100, 500, 1200, 800), with N=6, the last EMA(R) is 585.7143, the last EMA(V) is 898.6395, and VZO is approximately +65.18. This provides a numerical check on the initialization and recursive update used in the lab.
 
 ## Exchange, market and microstructure references
 
