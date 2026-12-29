@@ -1,0 +1,10 @@
+{
+  "name": "The Humanitarian Communication Lab — Infant Health Heaven",
+  "short_name": "Humanitarian Lab",
+  "lang": "fr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f5",
+  "theme_color": "#123c36",
+  "description": "Parcours mobile de communication humanitaire, branding et création de contenu."
+}
