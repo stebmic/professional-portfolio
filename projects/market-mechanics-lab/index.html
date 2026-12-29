@@ -106,7 +106,7 @@
     </section>
 
     <section class="view" id="view-training">
-      <div class="page-head"><div class="eyebrow">THE CURRICULUM</div><h1>Training programme</h1><p>Ten modules. Each one connects a market mechanism to a calculation, a chart observation and a testable question.</p></div>
+      <div class="page-head"><div class="eyebrow">EXECUTIVE ANALYST QUALIFICATION</div><h1>Market intelligence tasking</h1><p>Ten analyst dossiers. Each requires source validation, event reconstruction, competing hypotheses, quantified evidence, confidence, decision conditions and a red-team defence.</p></div>
       <div class="training-layout">
         <aside class="module-list" id="moduleList" aria-label="Course modules"></aside>
         <article class="module-detail" id="moduleDetail"><p>Choose a module to begin.</p></article>
@@ -188,25 +188,29 @@
     </section>
 
     <section class="view" id="view-research">
-      <div class="page-head"><div class="eyebrow">FROM OBSERVATION TO EVIDENCE</div><h1>Research protocol</h1><p>Turn ideas about VZO, P50 and order flow into hypotheses that can fail — and therefore teach you something.</p></div>
+      <div class="page-head"><div class="eyebrow">ANALYTIC TRADECRAFT & GOVERNANCE</div><h1>Decision protocol</h1><p>Use this standard for every market brief. The objective is not to narrate indicators; it is to deliver a judgment another analyst can audit and challenge.</p></div>
       <div class="protocol-grid">
-        <article class="panel protocol-step"><span>01</span><h3>State a mechanism</h3><p>Example: when fast VZO is below −40 while slow VZO remains above zero, selling pressure may represent a correction within a broader positive-volume regime.</p></article>
-        <article class="panel protocol-step"><span>02</span><h3>Define observations</h3><p>Specify exact inputs, lookbacks, session, contract month, data source, timestamp convention, and how volume is measured.</p></article>
-        <article class="panel protocol-step"><span>03</span><h3>Define the outcome</h3><p>Choose a forward horizon and outcome: return, excursion, volatility, time-to-reversion, or execution cost. Do not change it after seeing results.</p></article>
-        <article class="panel protocol-step"><span>04</span><h3>Build a baseline</h3><p>Compare against unconditional outcomes, price-only rules, random timing and simpler volume measures. A complex feature must add information.</p></article>
-        <article class="panel protocol-step"><span>05</span><h3>Control data leakage</h3><p>All signals must be available at decision time. Use the last completed bar, avoid future-shifted data, and account for delayed volume and contract rolls.</p></article>
-        <article class="panel protocol-step"><span>06</span><h3>Test robustness</h3><p>Split by time, test multiple instruments and regimes, vary parameters, include slippage and fees, and report drawdown and sample size.</p></article>
+        <article class="panel protocol-step"><span>01</span><h3>Issue the intelligence requirement</h3><p>Define the market, instrument, venue, session, event window, decision horizon and exact question. State what decision the analysis is meant to inform.</p></article>
+        <article class="panel protocol-step"><span>02</span><h3>Establish source reliability</h3><p>Document feed provenance, volume meaning, contract month, session, timestamp, roll, missing data and transformations. Separate unavailable data from negative evidence.</p></article>
+        <article class="panel protocol-step"><span>03</span><h3>Write key judgments first</h3><p>State what is happening, the dominant mechanism, confidence and the consequence. Each judgment must point to specific timestamped exhibits.</p></article>
+        <article class="panel protocol-step"><span>04</span><h3>Compete the explanations</h3><p>For every primary hypothesis, create at least two alternatives. Specify the discriminating evidence and the observation that would make you withdraw the judgment.</p></article>
+        <article class="panel protocol-step"><span>05</span><h3>Convert judgment into conditions</h3><p>State what would justify action, what requires waiting, what invalidates the thesis, and what execution cost or data-quality threshold makes the opportunity inadmissible.</p></article>
+        <article class="panel protocol-step"><span>06</span><h3>Review without hindsight</h3><p>Preserve the original snapshot and assessment. Compare the forecast with realized behaviour; distinguish process quality from outcome luck and update the model only with documented reasons.</p></article>
       </div>
       <div class="panel">
-        <div class="eyebrow">RESEARCH REGISTER</div><h3>Questions to investigate</h3>
+        <div class="eyebrow">RED-TEAM REVIEW BOARD</div><h3>Questions every assessment must survive</h3>
         <div class="research-questions">
-          <label><input type="checkbox"> Does VZO(14) reaching ±60 predict a change in 1–5 bar return distribution?</label>
-          <label><input type="checkbox"> Does the result differ when VZO(36) and VZO(72) agree with the fast reading?</label>
-          <label><input type="checkbox"> Does price above/below rolling close P50 add information beyond trend and volatility?</label>
-          <label><input type="checkbox"> Does volume-weighted P50 behave differently around high-volume news sessions?</label>
-          <label><input type="checkbox"> Do ZN and ZB respond differently when the yield curve steepens or flattens?</label>
-          <label><input type="checkbox"> Does a VZO signal persist after accounting for time-of-day volume seasonality?</label>
+          <label><input type="checkbox"> Have I mistaken a feed or session artefact for a market event?</label>
+          <label><input type="checkbox"> Are my VZO periods and P50 windows correlated versions of the same underlying data?</label>
+          <label><input type="checkbox"> What alternative mechanism produces the same visible footprint?</label>
+          <label><input type="checkbox"> What data would falsify my preferred explanation?</label>
+          <label><input type="checkbox"> Have I defined the execution price, fill risk, spread, slippage and invalidation?</label>
+          <label><input type="checkbox"> Could a different contract month, volume definition or regime reverse my conclusion?</label>
         </div>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">MANDATORY EXECUTIVE FORMAT</div><h3>Bottom line up front</h3>
+        <div class="memo-format"><b>1. Bottom line:</b> One paragraph with the current judgment and decision implication.<br><b>2. Key judgments:</b> Three to five ranked statements with confidence.<br><b>3. Observed facts:</b> Timestamped, sourced and quantified evidence.<br><b>4. Mechanism assessment:</b> How the auction, liquidity and macro factors may explain the observations.<br><b>5. Competing explanations:</b> Alternatives and discriminating evidence.<br><b>6. Decision conditions:</b> Act, wait or stand down; explicit thresholds and execution constraints.<br><b>7. Invalidation and monitoring:</b> What changes the judgment and what must be collected next.</div>
       </div>
     </section>
 
