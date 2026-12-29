@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="Market Mechanics Lab — practical training and research in volume, order flow, the Khalil VZO, price percentiles and market microstructure.">
+<title>Market Mechanics Lab | Volume, Order Flow & Price Mechanics</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#overview" aria-label="Market Mechanics Lab home">
+    <span class="brand-mark">MM<span>×</span></span>
+    <span><strong>MARKET MECHANICS LAB</strong><small>RESEARCH · MICROSTRUCTURE · EXECUTION</small></span>
+  </a>
+  <div class="top-actions">
+    <span class="local-pill"><i></i> Local data workspace</span>
+    <button id="themeToggle" class="icon-btn" aria-label="Toggle colour theme" title="Toggle colour theme">◐</button>
+  </div>
+</header>
+
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Main navigation">
+    <div class="sidebar-label">RESEARCH DESK</div>
+    <button class="nav-item active" data-view="overview"><span>⌂</span> Overview</button>
+    <button class="nav-item" data-view="training"><span>▤</span> Training programme</button>
+    <button class="nav-item" data-view="chartlab"><span>⌁</span> Chart & calculation lab</button>
+    <button class="nav-item" data-view="percentile"><span>◉</span> P50 / percentile lab</button>
+    <button class="nav-item" data-view="markets"><span>⇄</span> Market mechanics</button>
+    <button class="nav-item" data-view="research"><span>∑</span> Research protocol</button>
+    <button class="nav-item" data-view="notebook"><span>✎</span> Research notebook</button>
+    <div class="sidebar-bottom">
+      <div class="progress-card">
+        <div class="progress-heading"><span>Learning progress</span><b id="progressPct">0%</b></div>
+        <div class="progress-track"><span id="progressFill"></span></div>
+        <small id="progressMeta">0 of 10 modules marked understood</small>
+      </div>
+      <small class="privacy-note">Your imported files and notes stay in this browser. Nothing is uploaded by this static site.</small>
+    </div>
+  </aside>
+
+  <main id="mainContent" class="main-content">
+    <section class="view active" id="view-overview">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">A PRACTICAL RESEARCH & DEVELOPMENT PROGRAMME</div>
+          <h1>Understand the <em>mechanics</em><br>behind the market.</h1>
+          <p>Train yourself to read volume, liquidity, order flow and price distribution as interacting mechanisms — then test what they actually reveal on Gold, EUR/USD, ZN and ZB.</p>
+          <div class="hero-actions">
+            <button class="primary-btn" data-go="training">Begin the programme <span>→</span></button>
+            <button class="secondary-btn" data-go="chartlab">Open the chart lab</button>
+          </div>
+        </div>
+        <div class="hero-equation">
+          <div class="equation-label">CORE RESEARCH QUESTION</div>
+          <div class="equation">Effort <span>→</span> Response</div>
+          <div class="equation-sub">Who needs immediacy?<br>Who can wait for price?</div>
+          <div class="eq-divider"></div>
+          <div class="eq-tags"><span>VZO</span><span>P50</span><span>DELTA</span><span>DEPTH</span></div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div><div class="eyebrow">THE LEARNING SYSTEM</div><h2>From definitions to mechanical understanding</h2></div>
+        <p>Each module ends with a calculation, observation or falsifiable research task.</p>
+      </div>
+      <div class="principle-grid">
+        <article class="principle-card"><span class="card-index">01</span><div class="principle-icon">▥</div><h3>Volume is activity, not direction</h3><p>Every completed trade has both a buyer and a seller. Direction requires a classification rule; raw volume alone does not reveal who initiated.</p></article>
+        <article class="principle-card"><span class="card-index">02</span><div class="principle-icon">⇄</div><h3>Immediacy has a price</h3><p>Marketable orders seek execution now. Resting limit orders supply liquidity at a chosen price, but may wait without being filled.</p></article>
+        <article class="principle-card"><span class="card-index">03</span><div class="principle-icon">⌁</div><h3>VZO describes signed bar volume</h3><p>Khalil's VZO smooths volume signed by the close-to-close direction. It is not the same thing as bid/ask delta.</p></article>
+        <article class="principle-card"><span class="card-index">04</span><div class="principle-icon">◉</div><h3>P50 is a distribution reference</h3><p>A time-series median and a volume-weighted median answer different questions. Neither identifies an actor's intention on its own.</p></article>
+      </div>
+
+      <div class="two-col">
+        <article class="panel">
+          <div class="panel-top"><div><div class="eyebrow">THE CENTRAL FRAMEWORK</div><h3>Two different kinds of participation</h3></div><span class="panel-symbol">01 / 02</span></div>
+          <div class="actor-row"><span class="actor-tag patient">PRICE-SENSITIVE</span><div><strong>Can wait for an acceptable price</strong><p>Often expresses interest through resting limit orders. Their liquidity may be displayed, hidden, modified or cancelled. A fill is not guaranteed.</p></div></div>
+          <div class="actor-row"><span class="actor-tag urgent">PRICE-INSENSITIVE</span><div><strong>Needs immediacy more than price improvement</strong><p>Often uses marketable orders to cross the spread and consume resting liquidity. The execution can reveal urgency, not the trader's full motive.</p></div></div>
+          <div class="callout">These are execution behaviours, not permanent types of people. The same participant can be patient in one situation and urgent in another.</div>
+        </article>
+        <article class="panel">
+          <div class="panel-top"><div><div class="eyebrow">YOUR ANALYTICAL STACK</div><h3>What each measure can and cannot say</h3></div><span class="panel-symbol">02 / 02</span></div>
+          <div class="stack-list">
+            <div><b>VZO</b><span>Directionally signed volume proxy by candle close.</span></div>
+            <div><b>Bid/ask delta</b><span>Classified aggressive buying minus aggressive selling.</span></div>
+            <div><b>Depth / MBO</b><span>Displayed resting liquidity and order queue behaviour.</span></div>
+            <div><b>P50 close</b><span>Median of recent bar closes, not volume-at-price.</span></div>
+            <div><b>Volume P50</b><span>Price at which cumulative traded volume reaches 50%, requiring price-level volume data.</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-heading compact">
+        <div><div class="eyebrow">INSTRUMENTS IN SCOPE</div><h2>Four markets, four different mechanisms</h2></div>
+        <button class="text-btn" data-go="markets">Explore instruments →</button>
+      </div>
+      <div class="instrument-grid">
+        <button class="instrument-card" data-market="gold"><span class="instrument-code">GC</span><span class="instrument-name">Gold futures</span><small>Real yields · USD · reserve demand · event risk</small></button>
+        <button class="instrument-card" data-market="eurusd"><span class="instrument-code">6E</span><span class="instrument-name">EUR/USD</span><small>ECB–Fed repricing · FX fragmentation · rate spreads</small></button>
+        <button class="instrument-card" data-market="zn"><span class="instrument-code">ZN</span><span class="instrument-name">10-Year T-Note</span><small>Policy path · inflation · duration · CTD</small></button>
+        <button class="instrument-card" data-market="zb"><span class="instrument-code">ZB</span><span class="instrument-name">30-Year T-Bond</span><small>Long duration · term premium · convexity · CTD</small></button>
+      </div>
+      <div class="disclaimer-line">Educational research environment. No signal is a promise, and no indicator should be treated as a standalone trading instruction.</div>
+    </section>
+
+    <section class="view" id="view-training">
+      <div class="page-head"><div class="eyebrow">THE CURRICULUM</div><h1>Training programme</h1><p>Ten modules. Each one connects a market mechanism to a calculation, a chart observation and a testable question.</p></div>
+      <div class="training-layout">
+        <aside class="module-list" id="moduleList" aria-label="Course modules"></aside>
+        <article class="module-detail" id="moduleDetail"><p>Choose a module to begin.</p></article>
+      </div>
+    </section>
+
+    <section class="view" id="view-chartlab">
+      <div class="page-head"><div class="eyebrow">INTERACTIVE WORKBENCH</div><h1>Chart & calculation lab</h1><p>Import OHLCV data, select one bar, and inspect the VZO and rolling P50 readings from several lookback periods at that same bar.</p></div>
+      <div class="toolbar panel">
+        <div class="toolbar-main"><label class="file-control">Import OHLCV CSV<input type="file" id="csvInput" accept=".csv,.txt"></label><button id="loadDemo" class="secondary-btn">Load synthetic example</button><button id="downloadTemplate" class="secondary-btn">Download CSV template</button></div>
+        <div class="data-status"><span id="dataStatusDot" class="status-dot"></span><span id="dataStatus">Synthetic teaching data loaded</span><b id="barsCount">240 bars</b></div>
+      </div>
+      <div class="chart-settings panel">
+        <div class="setting"><label for="vzoPeriods">VZO periods</label><input id="vzoPeriods" type="text" value="14,36,72"><small>Comma-separated lookbacks</small></div>
+        <div class="setting"><label for="p50Periods">Close P50 periods</label><input id="p50Periods" type="text" value="20,50,100"><small>Rolling median of closes</small></div>
+        <div class="setting"><label for="timeframeLabel">Data timeframe</label><input id="timeframeLabel" type="text" value="1H" maxlength="12"><small>Label only; read from your file</small></div>
+        <div class="setting"><label for="barSelector">Selected bar</label><input id="barSelector" type="range" min="0" max="239" value="239"><small id="selectedBarText">Latest bar</small></div>
+      </div>
+      <div class="chart-card panel">
+        <div class="chart-card-head"><div><div class="eyebrow">PRICE, VOLUME & P50</div><h3 id="priceChartTitle">OHLC + rolling median overlays</h3></div><span class="tiny-label">Click a candle to select that bar</span></div>
+        <canvas id="priceCanvas" class="chart-canvas" height="350" aria-label="Candlestick chart with volume and rolling price median overlays"></canvas>
+        <div id="priceLegend" class="chart-legend"></div>
+      </div>
+      <div class="chart-card panel">
+        <div class="chart-card-head"><div><div class="eyebrow">SIGNED VOLUME POSITION</div><h3>Volume Zone Oscillator — multi-period</h3></div><span class="tiny-label">Zones: ±40 · extremes: ±60</span></div>
+        <canvas id="vzoCanvas" class="chart-canvas" height="235" aria-label="VZO chart with threshold lines"></canvas>
+        <div id="vzoLegend" class="chart-legend"></div>
+      </div>
+      <div class="readings-panel panel">
+        <div class="panel-top"><div><div class="eyebrow">ONE BAR / MANY LOOKBACKS</div><h3>Selected-bar readings</h3></div><span id="selectedDateBadge" class="tiny-label">Latest bar</span></div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Measure</th><th>Window</th><th>Value at selected bar</th><th>Interpretation</th></tr></thead><tbody id="readingRows"></tbody></table></div>
+        <p class="micro-note">VZO readings are provisional during their warm-up period. P50 values are descriptive statistics, not entry signals. Selecting a bar uses only data up to that bar.</p>
+      </div>
+      <div class="panel profile-panel">
+        <div class="panel-top"><div><div class="eyebrow">PRICE-LEVEL DISTRIBUTION</div><h3>Volume-at-price P50 calculator</h3></div><span class="tiny-label">Requires price / volume pairs</span></div>
+        <p>Paste one row per price level from a footprint or volume profile export. Format: <code>price,volume</code>. This calculates the price at which cumulative volume reaches 50% of the entered distribution.</p>
+        <textarea id="profileInput" rows="5" spellcheck="false">2320.0,120
+2320.5,210
+2321.0,480
+2321.5,620
+2322.0,390
+2322.5,180
+2323.0,90</textarea>
+        <div class="profile-actions"><button id="calcProfile" class="primary-btn">Calculate volume P50</button><div id="profileResult" class="profile-result">No profile calculated yet.</div></div>
+        <div class="warning-note"><b>Data integrity:</b> OHLCV candle volume cannot reveal how volume was distributed inside each candle. This manual input is only a true volume-at-price P50 when each price/volume row represents actual volume at that price (or a documented, explicitly accepted approximation).</div>
+      </div>
+      <div class="panel market-widget-panel">
+        <div class="panel-top"><div><div class="eyebrow">EXTERNAL MARKET CONTEXT</div><h3>Reference chart</h3></div><span class="tiny-label">TradingView embed · subject to data entitlements</span></div>
+        <div class="embed-toolbar"><label for="marketSymbol">Instrument</label><select id="marketSymbol"><option value="COMEX:GC1!">Gold futures — GC</option><option value="OANDA:EURUSD">EUR/USD spot — indicative feed</option><option value="CME:6E1!">Euro FX futures — 6E</option><option value="CBOT:ZN1!">10-Year T-Note — ZN</option><option value="CBOT:ZB1!">30-Year T-Bond — ZB</option></select><label for="embedInterval">Interval</label><select id="embedInterval"><option value="15">15m</option><option value="60" selected>1h</option><option value="240">4h</option><option value="D">1D</option><option value="W">1W</option></select><button id="loadExternalChart" class="secondary-btn">Load chart</button></div>
+        <div class="embed-shell"><iframe id="tradingViewFrame" title="External TradingView market chart" loading="lazy" referrerpolicy="origin" src="https://www.tradingview.com/widgetembed/?symbol=COMEX%3AGC1%21&interval=60&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=%230f1728&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&locale=en"></iframe></div>
+        <p class="micro-note">The embedded chart is supplied by TradingView. Exchange data may be delayed, restricted or subscription-dependent. Use your own exchange/broker feed for research-grade volume, order flow and execution analysis.</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-percentile">
+      <div class="page-head"><div class="eyebrow">THE PRICE DISTRIBUTION LAB</div><h1>What does P50 actually measure?</h1><p>Separate the median of a time series from the median of traded volume across price. They are not interchangeable.</p></div>
+      <div class="p50-grid">
+        <article class="panel p50-card"><div class="p50-kicker">TYPE A · TIME SERIES</div><div class="p50-big">P50<sub>close</sub></div><h3>Median of recent bar closes</h3><p>Sort the last N closes and find the middle value (or average the two middle values when N is even). It tells you the central price observation in that rolling window.</p><div class="formula-block">P50close(t,N) = median(C[t−N+1 … t])</div><ul><li>Uses one close per bar.</li><li>Ignores the volume traded at each close.</li><li>Can be compared with the current close to describe location versus recent history.</li></ul></article>
+        <article class="panel p50-card featured"><div class="p50-kicker">TYPE B · VOLUME DISTRIBUTION</div><div class="p50-big">P50<sub>volume</sub></div><h3>Volume-weighted median price</h3><p>Sort traded price levels by price and accumulate their executed volume. The P50 is the first price where cumulative volume reaches 50% of total volume.</p><div class="formula-block">Find p such that cumulative V(price ≤ p) ≥ 0.5 × total V</div><ul><li>Needs price-level volume (trades or a defensible volume-at-price profile).</li><li>Represents the median of the traded-volume distribution.</li><li>Does not reveal whether traders were passive or aggressive.</li></ul></article>
+      </div>
+      <div class="panel">
+        <div class="panel-top"><div><div class="eyebrow">WHY THE DISTINCTION MATTERS</div><h3>Price-sensitive participants versus urgency</h3></div></div>
+        <div class="comparison">
+          <div><span class="actor-tag patient">CAN WAIT</span><h4>Limit-order behaviour</h4><p>A buyer may post a bid below the current offer and wait. A seller may post an ask above the current bid. Their reservation prices and queue positions matter. Resting orders can be cancelled, repriced or replenished.</p><p class="small-emphasis">Observable with: order-book depth, order additions/cancellations, queue data and subsequent fills.</p></div>
+          <div><span class="actor-tag urgent">NEEDS IMMEDIACY</span><h4>Marketable-order behaviour</h4><p>A buyer who needs execution now may lift offers. A seller may hit bids. This consumes displayed liquidity and can move price when available depth is insufficient.</p><p class="small-emphasis">Observable with: aggressor-side trade classification, bid/ask delta, footprint, spread and price impact.</p></div>
+        </div>
+        <div class="callout warning">P50 is not a detector of patient traders. It is a statistical location within a price distribution. To infer urgency, study the execution process around that price, not the percentile alone.</div>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">INTERPRETATION EXERCISE</div><h3>Suppose price is above P50 volume and VZO is extreme positive</h3>
+        <div class="scenario-grid"><div><b>What you can say</b><p>Recent bar volume is being signed positive by the VZO rule; the selected price is above the volume-weighted median of the supplied distribution.</p></div><div><b>What you cannot yet say</b><p>That institutions are buying, that every aggressive buyer is trapped, or that the market must reverse.</p></div><div><b>What you must inspect next</b><p>Bid/ask delta, price response, depth replenishment, spread, auction context, session, and the quality of the volume data.</p></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-markets">
+      <div class="page-head"><div class="eyebrow">MARKET-SPECIFIC MECHANICS</div><h1>Four instruments, four contexts</h1><p>The same volume statistic can mean different things when the underlying market, participant base, trading venue and macro driver change.</p></div>
+      <div id="marketDetail" class="market-detail"></div>
+    </section>
+
+    <section class="view" id="view-research">
+      <div class="page-head"><div class="eyebrow">FROM OBSERVATION TO EVIDENCE</div><h1>Research protocol</h1><p>Turn ideas about VZO, P50 and order flow into hypotheses that can fail — and therefore teach you something.</p></div>
+      <div class="protocol-grid">
+        <article class="panel protocol-step"><span>01</span><h3>State a mechanism</h3><p>Example: when fast VZO is below −40 while slow VZO remains above zero, selling pressure may represent a correction within a broader positive-volume regime.</p></article>
+        <article class="panel protocol-step"><span>02</span><h3>Define observations</h3><p>Specify exact inputs, lookbacks, session, contract month, data source, timestamp convention, and how volume is measured.</p></article>
+        <article class="panel protocol-step"><span>03</span><h3>Define the outcome</h3><p>Choose a forward horizon and outcome: return, excursion, volatility, time-to-reversion, or execution cost. Do not change it after seeing results.</p></article>
+        <article class="panel protocol-step"><span>04</span><h3>Build a baseline</h3><p>Compare against unconditional outcomes, price-only rules, random timing and simpler volume measures. A complex feature must add information.</p></article>
+        <article class="panel protocol-step"><span>05</span><h3>Control data leakage</h3><p>All signals must be available at decision time. Use the last completed bar, avoid future-shifted data, and account for delayed volume and contract rolls.</p></article>
+        <article class="panel protocol-step"><span>06</span><h3>Test robustness</h3><p>Split by time, test multiple instruments and regimes, vary parameters, include slippage and fees, and report drawdown and sample size.</p></article>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">RESEARCH REGISTER</div><h3>Questions to investigate</h3>
+        <div class="research-questions">
+          <label><input type="checkbox"> Does VZO(14) reaching ±60 predict a change in 1–5 bar return distribution?</label>
+          <label><input type="checkbox"> Does the result differ when VZO(36) and VZO(72) agree with the fast reading?</label>
+          <label><input type="checkbox"> Does price above/below rolling close P50 add information beyond trend and volatility?</label>
+          <label><input type="checkbox"> Does volume-weighted P50 behave differently around high-volume news sessions?</label>
+          <label><input type="checkbox"> Do ZN and ZB respond differently when the yield curve steepens or flattens?</label>
+          <label><input type="checkbox"> Does a VZO signal persist after accounting for time-of-day volume seasonality?</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-notebook">
+      <div class="page-head"><div class="eyebrow">PERSONAL RESEARCH LOG</div><h1>Research notebook</h1><p>Keep hypotheses, observations, tests and revisions in one place. Notes are stored in this browser unless you export them.</p></div>
+      <div class="notebook-layout">
+        <div class="panel notebook-form">
+          <label for="noteTitle">Research note title</label><input id="noteTitle" type="text" placeholder="e.g. VZO 14/36 disagreement on ZN">
+          <label for="noteMarket">Market</label><select id="noteMarket"><option>GC — Gold futures</option><option>EUR/USD — Spot / 6E futures</option><option>ZN — 10-Year T-Note</option><option>ZB — 30-Year T-Bond</option><option>Cross-market</option></select>
+          <label for="noteType">Note type</label><select id="noteType"><option>Hypothesis</option><option>Observation</option><option>Backtest result</option><option>Execution review</option><option>Research question</option></select>
+          <label for="noteBody">Reasoning and evidence</label><textarea id="noteBody" rows="8" placeholder="Mechanism → expected observation → what would disprove it → data required..."></textarea>
+          <button id="saveNote" class="primary-btn">Save note locally</button>
+        </div>
+        <div class="panel notebook-list-panel"><div class="panel-top"><h3>Saved notes</h3><div class="notebook-actions"><button id="exportNotes" class="secondary-btn">Export JSON</button><button id="clearNotes" class="text-btn danger">Clear</button></div></div><div id="noteList" class="note-list"></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+<footer class="footer"><span>MARKET MECHANICS LAB</span><span>Built for disciplined inquiry · Not a trading signal service</span><a href="SOURCES.md">Source notes</a></footer>
+<script src="curriculum.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
