@@ -52,6 +52,6 @@ The URL is conditional on the repository Pages configuration and deployment. Do 
 - There is no backend, account system, cloud synchronization or automatic market-data API.
 - The external TradingView chart is for context and may be delayed or subscription-restricted.
 - The chart lab calculates indicators from the user's imported data; it does not directly connect to a broker.
-- The VZO EMA uses first-observation seeding. Different platforms may use a different seed or history length, so verify a matching sample before treating values as identical.
+- The VZO EMA uses an SMA seed over the first N valid observations, then the recursive EMA update with α = 2/(N+1). The first bar has no close-to-close sign and is omitted from the signed-volume EMA. A three-period lookback warm-up label is a conservative display cue, not part of Khalil's original VZO definition. Different platforms may use different seeding or available history; verify a matched sample before treating values as identical.
 
 Read `SOURCES.md` for references and source interpretation notes.
