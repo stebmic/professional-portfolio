@@ -12,12 +12,12 @@ Reference check date: 29 December 2026. This is an educational research collecti
 - Khalil & David Steckler, “In The Volume Zone,” *Technical Analysis of Stocks & Commodities*, May 2011: https://traders.com/Documentation/FEEDbk_docs/2011/05/Khalil.html
 - Implementations published in Traders’ Tips: https://traders.com/Documentation/FEEDbk_docs/2011/05/TradersTips.html
 
-The lab reproduces the core close-to-close sign rule:
+The lab uses the signed-activity construction:\n\nR(t) = Sign(C(t) − C(t−1)) × MV(t)\nVP(t) = EMA(R,N)\nTV(t) = EMA(MV,N)\nVZO(t) = 100 × VP(t) / TV(t)\n\nSign(0)=0. An unchanged close therefore contributes zero signed activity. The 2011 Traders' Tips implementation of Khalil and Steckler's VZO shows a platform-specific activity selector: MV uses absolute Volume for data compression at daily or higher and Ticks for intraday data. This matters for the user's data specification: the lab consumes the single imported activity field and asks the analyst to declare what that field represents. Do not claim exact original parity if the activity input or EMA convention differs. The published code and levels are described here as implementation references, not as evidence that all platforms use identical inputs.\n\nDefault period N=14; +40/−40 boundaries; +60/−60 extremes. The indicator classifies bar-level activity by close-to-close sign; it does not classify individual trades by aggressor side, so it is not bid/ask delta.\n\n**Initialization used in this lab:** each EMA is seeded with the arithmetic mean of its first N valid inputs, then updated recursively with α = 2/(N+1). The first bar has no prior close, so it contributes no signed-volume observation to EMA(R), while its total volume is included in EMA(V). The lab flags a reading as provisional until at least 3×N bars are available; that is a conservative warm-up display rule, not an original Khalil zone or trading rule. Platforms may initialize EMA differently or have a different history window, so compare a matched sample before expecting exact parity.\n\n**Reproducibility check:** for the article's 8-bar illustration (closes 20, 20.5, 20, 21, 22, 21.5, 22.5, 23; volumes 800, 1000, 700, 900, 1100, 500, 1200, 800), with N=6, the last EMA(R) is 585.7143, the last EMA(V) is 898.6395, and VZO is approximately +65.18. This provides a numerical check on the initialization and recursive update used in the lab.
 
-R(t) = +V(t) if C(t) > C(t−1), otherwise −V(t)
-VZO(t) = 100 × EMA(R,N) / EMA(V,N)
+## Order-flow and execution references
 
-Default N=14; +40/−40 boundaries; +60/−60 extremes. The indicator assigns a sign to the whole bar's volume. It does not classify each trade by aggressor side, so it is not bid/ask delta.\n\n**Initialization used in this lab:** each EMA is seeded with the arithmetic mean of its first N valid inputs, then updated recursively with α = 2/(N+1). The first bar has no prior close, so it contributes no signed-volume observation to EMA(R), while its total volume is included in EMA(V). The lab flags a reading as provisional until at least 3×N bars are available; that is a conservative warm-up display rule, not an original Khalil zone or trading rule. Platforms may initialize EMA differently or have a different history window, so compare a matched sample before expecting exact parity.\n\n**Reproducibility check:** for the article's 8-bar illustration (closes 20, 20.5, 20, 21, 22, 21.5, 22.5, 23; volumes 800, 1000, 700, 900, 1100, 500, 1200, 800), with N=6, the last EMA(R) is 585.7143, the last EMA(V) is 898.6395, and VZO is approximately +65.18. This provides a numerical check on the initialization and recursive update used in the lab.
+- CME Group, Market by Order (MBO) vs Market by Price (MBP): https://www.cmegroup.com/articles/faqs/market-by-order-mbo.html. The page describes MBO as individual anonymous order/queue data and MBP as aggregated quantity by price; neither identifies the beneficial owner.
+- CME Group, Futures order types and liquidity/immediacy: https://www.cmegroup.com/education/courses/futures-trading-mechanics-and-regulation/futures-order-types and https://www.cmegroup.com/education/courses/trading-and-analysis/liquidity-and-immediacy
 
 ## Exchange, market and microstructure references
 
@@ -44,9 +44,10 @@ Default N=14; +40/−40 boundaries; +60/−60 extremes. The indicator assigns a 
 ## Interpretation and data cautions
 
 1. Volume, open interest, trade direction and displayed liquidity are different observations.
-2. Spot FX is OTC and fragmented; broker tick volume is not consolidated global spot volume. CME 6E futures volume describes the exchange-traded futures market only.
-3. A rolling median of bar closes is not a volume-at-price median.
-4. True volume-at-price P50 requires executed volume classified by transaction price or an explicitly documented profile source. Whole-bar OHLCV volume cannot reveal its intrabar price distribution.
-5. Market orders/marketable orders express immediacy; limit orders can supply liquidity but may not execute. These are behaviours, not fixed classes of participant.
-6. MBO/MBP feeds reveal different levels of displayed book detail. Neither exposes every hidden order or the identity and motive of a trader.
-7. Historical futures research must document contract month, roll method, session, timezone, daylight-saving treatment and volume provenance.
+2. For the published VZO implementation code, `Sign(Close-Close[1])` is the exact sign operation: an unchanged close gives zero, not a negative volume assignment. The TradeStation implementation's intraday `Ticks` versus daily-or-higher `AbsValue(Volume)` branch is platform-specific and must be matched to the input field used in research.
+3. Spot FX is OTC and fragmented; broker tick volume is not consolidated global spot volume. CME 6E futures volume describes the exchange-traded futures market only.
+4. A rolling median of bar closes is not a volume-at-price median.
+5. True volume-at-price P50 requires executed volume classified by transaction price or an explicitly documented profile source. Whole-bar OHLCV volume cannot reveal its intrabar price distribution.
+6. Market orders/marketable orders express immediacy; limit orders can supply liquidity but may not execute. These are behaviours, not fixed classes of participant.
+7. MBO/MBP feeds reveal different levels of displayed book detail. Neither exposes every hidden order or the identity and motive of a trader.
+8. Historical futures research must document contract month, roll method, session, timezone, daylight-saving treatment and volume provenance.
