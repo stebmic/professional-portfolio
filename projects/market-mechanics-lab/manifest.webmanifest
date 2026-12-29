@@ -1,0 +1,11 @@
+{
+  "name": "Market Mechanics Lab",
+  "short_name": "Market Mechanics",
+  "description": "Training and research in volume, order flow, VZO, price percentiles and market microstructure.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": []
+}
