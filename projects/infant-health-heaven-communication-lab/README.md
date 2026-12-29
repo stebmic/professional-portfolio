@@ -47,3 +47,10 @@ Ouvrir `index.html` avec un serveur local, ou depuis un hébergement HTTPS. Le s
 Avant toute communication publique, confirmer les informations institutionnelles d'Infant Health Heaven : mission, vision, statut, zone d'intervention, programmes, résultats, coordonnées officielles, autorisations d'utilisation des images et personnes habilitées à valider les publications.
 
 Ne pas présenter les exemples pédagogiques comme des réalisations de l'association. Ne publier aucune promesse, statistique ou affirmation non vérifiée.
+
+
+## Remise des travaux à l'instructeur
+
+Le bouton « Télécharger mes travaux pour le formateur » exporte une copie JSON de la progression, des notes, des réponses aux quiz, des listes de contrôle et du projet final. Le fichier est téléchargé sur le téléphone ; il n'est pas envoyé automatiquement au formateur. Oriane doit le transmettre par un canal privé convenu. L'instructeur peut ensuite l'importer dans la bibliothèque de remise confidentielle pour correction.
+
+La progression enregistrée dans le navigateur n'est pas visible à distance. La revue pédagogique hebdomadaire ne peut examiner que les fichiers effectivement remis et accessibles à l'instructeur. Ne pas utiliser le dépôt GitHub public pour les devoirs, et ne jamais y placer de données personnelles ou de dossiers de bénéficiaires.
