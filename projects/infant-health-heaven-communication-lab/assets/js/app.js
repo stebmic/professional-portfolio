@@ -99,8 +99,20 @@
     document.querySelectorAll('[data-capstone]').forEach(input=>input.addEventListener('change',()=>{state.capstone=[...document.querySelectorAll('[data-capstone]:checked')].map(el=>Number(el.dataset.capstone));saveState();}));
   }
   function exportAll(){
-    const payload={programme:'The Humanitarian Communication Lab',association:'Infant Health Heaven',exportedAt:new Date().toISOString(),notice:'Ne pas ajouter de données identifiantes ou sensibles concernant des enfants ou familles.',progress:state};
-    downloadText('infant-health-heaven-progression.json',JSON.stringify(payload,null,2));showToast('Sauvegarde exportée. Conservez ce fichier en lieu sûr.');
+    const visibleNotes=document.getElementById('moduleNotes');
+    if(visibleNotes) state.notes[currentModule]=visibleNotes.value;
+    saveState();
+    const payload={
+      programme:'The Humanitarian Communication Lab',
+      association:'Infant Health Heaven',
+      apprenante:'Oriane',
+      type:'remise-pedagogique',
+      exportedAt:new Date().toISOString(),
+      notice:'Fichier pédagogique. Ne pas ajouter de données identifiantes ou sensibles concernant des enfants ou familles.',
+      progress:state
+    };
+    downloadText('travaux-oriane-infant-health-heaven.json',JSON.stringify(payload,null,2));
+    showToast('Dossier téléchargé. Transmettez-le au formateur par le canal privé convenu.');
   }
   function bind(){
     document.querySelectorAll('[data-view]').forEach(btn=>btn.addEventListener('click',()=>setView(btn.dataset.view)));
