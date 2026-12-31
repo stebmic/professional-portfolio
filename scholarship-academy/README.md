@@ -21,3 +21,9 @@ This is a static website. It does not crawl the web or update its scholarship da
 
 ## Local development
 Open `index.html` in a browser or serve this folder with any static web server. No build step or external JavaScript framework is required.
+
+## Portfolio-based candidate assessment and concours
+
+The candidate snapshot is transcribed from the portfolio homepage and project descriptions in this repository: Baccalauréat C (2022), first year of Mathematics at University of Douala (not completed), TTES-ICG and PROMETAL work history, quantitative/software projects, 16 course certificates, French fluent and English advanced. Age, passport nationality, grades and some primary evidence documents are not available in the portfolio and are explicitly marked for confirmation.
+
+The concours watch includes the 2027 CAPESA Analyst Statistician decree, CAPESA ISE and IFORD routes with disqualifying qualification gaps, and the next MEXT undergraduate cycle as a future exam-based scholarship target. Eligibility assessments are conditional and should be rechecked against current official decrees.
