@@ -27,3 +27,8 @@ Open `index.html` in a browser or serve this folder with any static web server. 
 The candidate snapshot is transcribed from the portfolio homepage and project descriptions in this repository: Baccalauréat C (2022), first year of Mathematics at University of Douala (not completed), TTES-ICG and PROMETAL work history, quantitative/software projects, 16 course certificates, French fluent and English advanced. Age, passport nationality, grades and some primary evidence documents are not available in the portfolio and are explicitly marked for confirmation.
 
 The concours watch includes the 2027 CAPESA Analyst Statistician decree, CAPESA ISE and IFORD routes with disqualifying qualification gaps, and the next MEXT undergraduate cycle as a future exam-based scholarship target. Eligibility assessments are conditional and should be rechecked against current official decrees.
+
+
+## Confirmed age update — 31 December 2026
+
+The candidate confirmed date of birth as **22 June 2003** (23 years old on 31 December 2026). The 2027 CAPESA ISE long-cycle and Analyst Statistician competitions require candidates to have been born after 31 December 2004. Both are therefore marked **not eligible** for this candidate for the 2027 session. The site no longer recommends paying the CAPESA dossier fee or prioritising those applications. MEXT undergraduate 2028 remains a watch item only: its next-cycle age rule has not yet been published. Other age-limited opportunities must be screened against the confirmed date of birth rather than treating age as unknown.
